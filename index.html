@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<title>HR Personal SOP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#202633;--muted:#778091;--line:#e6e9ef;--blue:#4263eb;--blue2:#edf1ff;--green:#198754;--orange:#b76e00;--shadow:0 8px 28px rgba(28,39,60,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--ink)}button:hover{border-color:#b9c5e8;background:#fafbff}.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.primary:hover{background:#3454d1;color:#fff}.danger{color:#c0392b}.muted{color:var(--muted)}.small{font-size:12px}
+img,video{max-width:100%;height:auto}iframe,embed,object{max-width:100%}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}.topbar{height:60px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;background:#fff;border-bottom:1px solid var(--line);z-index:5}.brand{font-weight:750;font-size:17px;white-space:nowrap}.brand span{color:var(--blue)}.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}.workspace{min-height:0;flex:1;display:grid;grid-template-columns:260px minmax(0,1fr)}
+.sidebar{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}.side-head{padding:16px 14px 10px;display:flex;align-items:center;justify-content:space-between}.side-head b{font-size:13px}.category-list{padding:0 10px 10px;display:flex;flex-direction:column;gap:3px;overflow:auto}.cat{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;color:#4e5868;cursor:pointer}.cat.active,.cat:hover{background:var(--blue2);color:#2848c7}.cat .count{margin-left:auto;color:#8a93a2;font-size:12px}.sop-list{border-top:1px solid var(--line);padding:12px 10px;overflow:auto;flex:1}.sop-list-head{display:flex;justify-content:space-between;align-items:center;padding:0 6px 8px;font-weight:650;font-size:13px}.sop-item{padding:10px;border-radius:8px;cursor:pointer;margin-bottom:3px}.sop-item:hover{background:#f6f7fa}.sop-item.active{background:#edf1ff;color:#2949c8}.sop-item small{display:block;color:#8a93a2;margin-top:3px}
+.main{min-width:0;display:flex;flex-direction:column;position:relative}.toolbar{min-height:58px;display:flex;align-items:center;gap:8px;padding:9px 14px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}.current-title{font-weight:700;font-size:15px;margin-right:auto;min-width:120px}.toolgroup{display:flex;gap:6px;align-items:center}.canvas-wrap{position:relative;flex:1;min-height:0;overflow:hidden;background-color:#f7f8fb;background-image:radial-gradient(#d9dee8 1px,transparent 1px);background-size:22px 22px;touch-action:none}.canvas{width:100%;height:100%;display:block;touch-action:none}.canvas-help{position:absolute;left:14px;bottom:12px;color:#8992a1;background:#ffffffdc;padding:6px 9px;border-radius:7px;font-size:11px;pointer-events:none}.zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:5px;background:#fff;padding:5px;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}.zoom button{width:34px;padding:5px}.empty{margin:auto;text-align:center;color:var(--muted);max-width:340px;padding:30px}.empty h2{color:var(--ink);font-size:18px}.node rect{fill:#fff;stroke:#d9deea;stroke-width:1.5;filter:drop-shadow(0 3px 7px rgba(40,50,70,.08))}.node.selected rect{stroke:var(--blue);stroke-width:2.5}.node .node-title{font-size:14px;font-weight:650;fill:#273143}.node .node-sub{font-size:11px;fill:#8992a1}.node .node-type{font-size:10px;fill:#4263eb}.node .dot{fill:#fff;stroke:#9aa6bb;stroke-width:1.5}.node .dot:hover{fill:#e8edff;stroke:var(--blue)}.edge{fill:none;stroke:#9ba7bc;stroke-width:2;marker-end:url(#arrow)}.edge-label{font-size:11px;fill:#69758a}.edge-temp{stroke:var(--blue);stroke-dasharray:5 4;fill:none;stroke-width:2}
+.overlay{position:fixed;inset:0;background:#1c243333;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.dialog{background:#fff;border-radius:14px;width:min(620px,100%);max-height:90dvh;overflow:auto;box-shadow:0 20px 60px #17203333}.dialog-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center}.dialog-head h3{margin:0;font-size:16px}.dialog-head button{margin-left:auto;border:0;font-size:20px;padding:0 5px}.dialog-body{padding:18px 20px;display:grid;gap:13px}.field{display:grid;gap:5px}.field label{font-weight:600;font-size:12px;color:#596477}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe3eb;border-radius:8px;padding:9px 10px;outline:none;background:#fff}.field textarea{min-height:78px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#8197f5;box-shadow:0 0 0 3px #4263eb18}.dialog-foot{padding:13px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:space-between}.foot-right{display:flex;gap:8px}.notice{padding:10px 12px;background:#f5f7fb;border-radius:8px;color:#667185;font-size:12px}.mobile-menu{display:none}
+.side-actions{display:none}.scrim{display:none}.help-touch{display:none}.sop-item,.current-title{overflow-wrap:anywhere}
+@media(pointer:coarse){.help-mouse{display:none}.help-touch{display:inline}}
+@media(max-width:760px),(pointer:coarse){
+button{min-height:44px;min-width:44px}.zoom button{width:auto;min-width:44px;padding:5px 8px}
+.field input,.field textarea,.field select{font-size:16px}.field input,.field select{min-height:44px}
+.cat{min-height:44px}.sop-item{min-height:44px}
+.dialog-head button{min-width:44px;min-height:44px;padding:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;margin:0}
+}
+@media(max-width:760px){
+body{font-size:16px}
+.topbar{height:auto;min-height:56px;gap:8px;padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+.brand{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tagline,.top-actions{display:none}
+.mobile-menu{display:inline-flex;align-items:center;justify-content:center;font-size:20px;padding:0}
+.workspace{grid-template-columns:1fr;position:relative}
+.sidebar{display:none;position:absolute;z-index:10;top:0;bottom:0;left:0;width:min(300px,85vw);box-shadow:var(--shadow);padding-left:env(safe-area-inset-left)}
+.sidebar.open{display:flex}
+.scrim{position:absolute;inset:0;z-index:9;background:#1c243333}.scrim.show{display:block}
+.side-head b,.sop-list-head,.small,.cat .count,.sop-item small,.field label,.notice{font-size:16px}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none;padding:12px 10px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.toolbar{gap:8px;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
+.current-title{width:100%;min-width:0;margin:0;font-size:17px}
+.toolgroup{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+.toolbar button{padding:8px 10px;font-size:16px;white-space:nowrap}
+.canvas-help{font-size:16px;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100% - 190px)}
+.zoom{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+.overlay{padding:10px}
+.dialog{max-height:calc(100dvh - 20px)}
+.dialog-head{padding:8px 8px 8px 16px}.dialog-head h3{font-size:17px}
+.dialog-body{padding:16px}
+.dialog-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<button class="mobile-menu" id="menuBtn" aria-label="打开菜单" aria-controls="sidebar" aria-expanded="false">☰</button>
+<div class="brand">HR <span>Personal SOP</span></div>
+<div class="muted small tagline">个人工作经验库</div>
+<div class="top-actions">
+<button id="exportBtn">导出备份</button><button id="importBtn">导入备份</button><input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+</header>
+<div class="workspace">
+<aside class="sidebar" id="sidebar">
+<div class="side-head"><b>业务分类</b><button id="addSopBtn" class="primary">＋ 新建</button></div>
+<div class="category-list" id="categories"></div>
+<div class="sop-list"><div class="sop-list-head"><span>业务流程</span><span class="muted small" id="sopCount"></span></div><div id="sopList"></div></div>
+<div class="side-actions"><button data-proxy="exportBtn">导出备份</button><button data-proxy="importBtn">导入备份</button></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main class="main">
+<div class="toolbar">
+<div class="current-title" id="currentTitle">选择或新建一项业务</div>
+<div class="toolgroup">
+<button id="addStepBtn" class="primary">＋ 步骤节点</button>
+<button id="addDecisionBtn">◇ 判断节点</button>
+<button id="connectBtn">↗ 连线模式</button>
+<button id="editSopBtn">业务设置</button>
+</div>
+</div>
+<div class="canvas-wrap" id="canvasWrap">
+<svg class="canvas" id="canvas" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#9ba7bc"/></marker></defs>
+<g id="world"></g>
+</svg>
+<div class="canvas-help"><span class="help-mouse">空白处拖动：移动画布　·　拖动节点：调整位置　·　点击节点：编辑详情　·　滚轮：缩放</span><span class="help-touch">拖动平移 · 双指缩放 · 轻点节点编辑</span></div>
+<div class="zoom"><button id="zoomOut" aria-label="缩小">−</button><button id="zoomFit">适合</button><button id="zoomIn" aria-label="放大">＋</button></div>
+</div>
+</main>
+</div>
+</div>
+<div class="overlay" id="overlay"><div class="dialog">
+<div class="dialog-head"><h3 id="dialogTitle">编辑</h3><button id="closeDialog" aria-label="关闭">×</button></div>
+<div class="dialog-body" id="dialogBody"></div>
+<div class="dialog-foot"><button class="danger" id="deleteBtn" style="visibility:hidden">删除</button><div class="foot-right"><button id="cancelBtn">取消</button><button class="primary" id="saveBtn">保存</button></div></div>
+</div></div>
+<script>
+const CATEGORIES=['全部业务','医疗保险','工伤保险','养老退休','入职管理','离职管理','劳动关系','薪酬福利','其他业务'];
+const STORE='hr_personal_sop_v11';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const starter=()=>({id:uid(),title:'职工退休办理（示范）',category:'养老退休',description:'可按本单位实际政策和经办要求逐步补充。',nodes:[
+{id:'n1',type:'step',title:'确认退休条件',detail:'核对年龄、缴费年限、身份类别及当地政策。',materials:'身份证明；个人参保信息',url:'',notes:'具体条件以当地现行政策为准。',x:80,y:100,done:false},
+{id:'n2',type:'step',title:'整理申报材料',detail:'根据经办机构要求准备材料，核对信息一致性。',materials:'按当地清单准备',url:'',notes:'办理前再次确认材料版本。',x:390,y:100,done:false},
+{id:'n3',type:'decision',title:'材料是否齐全？',detail:'检查申报材料是否完整。',materials:'',url:'',notes:'否：补齐后重新核验。',x:700,y:100,done:false},
+{id:'n4',type:'step',title:'提交退休申请',detail:'按当地渠道提交申请并留存受理凭证。',materials:'申请表及相关证明',url:'',notes:'记录提交日期、受理编号。',x:1010,y:30,done:false},
+{id:'n5',type:'step',title:'补充材料并复核',detail:'根据退回意见补充材料，再次核验。',materials:'按补正要求准备',url:'',notes:'记录退回原因，方便下次参考。',x:1010,y:210,done:false},
+{id:'n6',type:'step',title:'跟进结果并归档',detail:'查询办理结果，确认待遇起算信息，归档必要记录。',materials:'办理结果、回执等',url:'',notes:'敏感材料注意脱敏保存。',x:1320,y:100,done:false}
+],edges:[{id:uid(),from:'n1',to:'n2',label:''},{id:uid(),from:'n2',to:'n3',label:''},{id:uid(),from:'n3',to:'n4',label:'是'},{id:uid(),from:'n3',to:'n5',label:'否'},{id:uid(),from:'n4',to:'n6',label:''},{id:uid(),from:'n5',to:'n3',label:'补齐后复核'}],experiences:'',history:[],createdAt:new Date().toISOString()});
+let data={version:2,sops:[starter()]},activeCategory='全部业务',activeId=null,selectedNode=null,mode='select',view={x:0,y:0,scale:1};
+const COARSE=matchMedia('(pointer:coarse)').matches;
+let pinch=null,pendingTap=null,drag=null,panning=null,connectFrom=null,tempPoint=null,editTarget=null;
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{const raw=localStorage.getItem(STORE);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.sops)){data=parsed;data.sops.forEach(s=>{if(!s.nodes){s.nodes=(s.steps||[]).map((p,i)=>({id:'n'+i,type:'step',title:p.title||p.name||'步骤',detail:p.detail||p.content||'',materials:'',url:'',notes:'',x:80+i*260,y:100,done:!!p.done}));s.edges=s.nodes.slice(1).map((n,i)=>({id:uid(),from:s.nodes[i].id,to:n.id,label:''}));}s.edges=s.edges||[];});}}}catch(e){console.warn(e)}}
+function save(){localStorage.setItem(STORE,JSON.stringify(data));}
+function current(){return data.sops.find(s=>s.id===activeId)}
+function renderSidebar(){const cats=$('categories');cats.innerHTML=CATEGORIES.map(c=>`<div class="cat ${activeCategory===c?'active':''}" data-cat="${esc(c)}"><span>${c==='全部业务'?'▦':'▸'}</span><span>${esc(c)}</span><span class="count">${c==='全部业务'?data.sops.length:data.sops.filter(s=>s.category===c).length}</span></div>`).join('');cats.querySelectorAll('.cat').forEach(el=>el.onclick=()=>{activeCategory=el.dataset.cat;activeId=null;selectedNode=null;renderAll();});
+const list=data.sops.filter(s=>activeCategory==='全部业务'||s.category===activeCategory);$('sopCount').textContent=list.length+' 项';$('sopList').innerHTML=list.map(s=>`<div class="sop-item ${s.id===activeId?'active':''}" data-id="${s.id}">${esc(s.title)}<small>${esc(s.category)} · ${(s.nodes||[]).length} 个节点</small></div>`).join('');$('sopList').querySelectorAll('.sop-item').forEach(el=>el.onclick=()=>{activeId=el.dataset.id;selectedNode=null;mode='select';renderAll();setMenu(false);});}
+function renderAll(){renderSidebar();const s=current();$('currentTitle').textContent=s?s.title:'选择或新建一项业务';$('addStepBtn').disabled=!s;$('addDecisionBtn').disabled=!s;$('connectBtn').disabled=!s;$('editSopBtn').disabled=!s;renderCanvas();}
+function point(ev){const r=$('canvas').getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top};}
+function screenToWorld(p){return {x:(p.x-view.x)/view.scale,y:(p.y-view.y)/view.scale};}
+function renderCanvas(){const s=current(),g=$('world');if(!s){g.innerHTML='';return;}g.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.scale})`);
+let out='';(s.edges||[]).forEach(e=>{const a=s.nodes.find(n=>n.id===e.from),b=s.nodes.find(n=>n.id===e.to);if(!a||!b)return;const aw=a.type==='decision'?150:220,ah=a.type==='decision'?92:104,bw=b.type==='decision'?150:220;const x1=a.x+aw,y1=a.y+ah/2,x2=b.x,y2=b.y+46,mid=(x1+x2)/2;out+=`<path class="edge" d="M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}"/>`;if(e.label)out+=`<text class="edge-label" x="${mid}" y="${(y1+y2)/2-7}" text-anchor="middle">${esc(e.label)}</text>`;});
+if(connectFrom&&tempPoint){const a=s.nodes.find(n=>n.id===connectFrom);if(a)out+=`<path class="edge-temp" d="M ${a.x+220} ${a.y+52} L ${tempPoint.x} ${tempPoint.y}"/>`;}
+(s.nodes||[]).forEach(n=>{const decision=n.type==='decision',w=decision?150:220,h=decision?92:104,sel=n.id===selectedNode,fill=decision?'#fffaf0':'#fff';out+=`<g class="node ${sel?'selected':''}" data-node="${n.id}" transform="translate(${n.x} ${n.y})"><rect width="${w}" height="${h}" rx="${decision?18:11}" fill="${fill}"/><text class="node-type" x="14" y="20">${decision?'◇ 判断节点':'步骤节点'}${n.done?' · 已完成':''}</text><text class="node-title" x="14" y="44">${esc(n.title).slice(0,17)}</text><text class="node-sub" x="14" y="66">${esc((n.detail||'点击编辑操作说明').replace(/\\s+/g,' ')).slice(0,23)}</text>${!decision?`<text class="node-sub" x="14" y="87">${n.done?'✓ 已完成':'未完成'}</text>`:''}${COARSE?`<circle data-port="${n.id}" cx="${w}" cy="${h/2}" r="22" fill="transparent"/>`:''}<circle class="dot" data-port="${n.id}" cx="${w}" cy="${h/2}" r="6"/></g>`;});
+g.innerHTML=out;
+g.querySelectorAll('.node').forEach(el=>{const id=el.dataset.node;el.addEventListener('pointerdown',ev=>{if(ev.target.dataset.port||pinch)return;ev.stopPropagation();const n=s.nodes.find(x=>x.id===id);if(mode==='connect'){if(!connectFrom){connectFrom=id;selectedNode=id;renderCanvas();}else if(connectFrom!==id){const label=n.type==='decision'?prompt('连线标签（例如：是 / 否）',''):'';s.edges.push({id:uid(),from:connectFrom,to:id,label:label||''});connectFrom=null;tempPoint=null;save();renderCanvas();}return;}selectedNode=id;drag={id,start:screenToWorld(point(ev)),nx:n.x,ny:n.y,touch:ev.pointerType==='touch',sx:ev.clientX,sy:ev.clientY,moved:false};el.setPointerCapture?.(ev.pointerId);/*renderCanvas();*/});
+el.addEventListener('dblclick',ev=>{ev.stopPropagation();openNode(id);});});
+g.querySelectorAll('[data-port]').forEach(el=>el.addEventListener('pointerdown',ev=>{ev.stopPropagation();connectFrom=el.dataset.port;mode='connect';tempPoint=screenToWorld(point(ev));renderCanvas();}));
+}
+$('canvas').addEventListener('pointerdown',ev=>{if(pinch||ev.target.closest('.node'))return;const p=point(ev);panning={x:p.x,y:p.y,vx:view.x,vy:view.y};$('canvas').setPointerCapture?.(ev.pointerId);});
+$('canvas').addEventListener('pointermove',ev=>{if(pinch)return;const p=point(ev);if(drag){if(drag.touch&&!drag.moved){if(Math.hypot(ev.clientX-drag.sx,ev.clientY-drag.sy)<8)return;drag.moved=true;}const w=screenToWorld(p),s=current(),n=s?.nodes.find(x=>x.id===drag.id);if(n){n.x=Math.max(0,drag.nx+w.x-drag.start.x);n.y=Math.max(0,drag.ny+w.y-drag.start.y);renderCanvas();}}else if(panning){view.x=panning.vx+p.x-panning.x;view.y=panning.vy+p.y-panning.y;renderCanvas();}else if(connectFrom){tempPoint=screenToWorld(p);renderCanvas();}});
+function stopDrag(ev){const tap=ev&&ev.type==='pointerup'&&drag&&drag.touch&&!drag.moved?drag.id:null;if(drag||panning){save();}drag=null;panning=null;pendingTap=tap;}
+// Open the tapped node on the click that follows the tap, so the click can't land inside the new dialog
+$('canvas').addEventListener('click',()=>{const id=pendingTap;pendingTap=null;if(id)openNode(id);});
+$('canvas').addEventListener('pointerup',stopDrag);$('canvas').addEventListener('pointercancel',stopDrag);
+// Two-finger pinch to zoom on touch screens
+const touches=new Map();
+function pinchState(){const [a,b]=[...touches.values()];return {mid:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},dist:Math.hypot(a.x-b.x,a.y-b.y)||1};}
+$('canvas').addEventListener('pointerdown',ev=>{pendingTap=null;if(ev.pointerType!=='touch')return;touches.set(ev.pointerId,point(ev));if(touches.size===2){const st=pinchState();pinch={dist:st.dist,scale:view.scale,world:screenToWorld(st.mid)};drag=null;panning=null;}},true);
+$('canvas').addEventListener('pointermove',ev=>{if(!touches.has(ev.pointerId))return;touches.set(ev.pointerId,point(ev));if(pinch&&touches.size>=2){const st=pinchState();view.scale=Math.max(.35,Math.min(2.2,pinch.scale*st.dist/pinch.dist));view.x=st.mid.x-pinch.world.x*view.scale;view.y=st.mid.y-pinch.world.y*view.scale;renderCanvas();}},true);
+const endTouch=ev=>{if(!touches.delete(ev.pointerId))return;if(touches.size<2)pinch=null;};
+window.addEventListener('pointerup',endTouch);window.addEventListener('pointercancel',endTouch);
+$('canvas').addEventListener('wheel',ev=>{ev.preventDefault();const p=point(ev),before=screenToWorld(p),factor=ev.deltaY<0?1.1:.9;view.scale=Math.max(.35,Math.min(2.2,view.scale*factor));view.x=p.x-before.x*view.scale;view.y=p.y-before.y*view.scale;renderCanvas();},{passive:false});
+function addNode(type){const s=current();if(!s)return;const id=uid();const center=screenToWorld({x:$('canvas').clientWidth/2,y:$('canvas').clientHeight/2});s.nodes.push({id,type,title:type==='decision'?'新的判断节点':'新的操作步骤',detail:'',materials:'',url:'',notes:'',x:center.x-80+Math.random()*30,y:center.y-45+Math.random()*30,done:false});selectedNode=id;save();renderCanvas();openNode(id);}
+$('addStepBtn').onclick=()=>addNode('step');$('addDecisionBtn').onclick=()=>addNode('decision');
+$('connectBtn').onclick=()=>{mode=mode==='connect'?'select':'connect';connectFrom=null;tempPoint=null;$('connectBtn').textContent=mode==='connect'?'取消连线':'↗ 连线模式';renderCanvas();};
+$('zoomIn').onclick=()=>{view.scale=Math.min(2.2,view.scale*1.2);renderCanvas();};$('zoomOut').onclick=()=>{view.scale=Math.max(.35,view.scale/1.2);renderCanvas();};$('zoomFit').onclick=()=>{const s=current();if(!s||!s.nodes.length)return;const xs=s.nodes.map(n=>n.x),ys=s.nodes.map(n=>n.y),minX=Math.min(...xs),minY=Math.min(...ys),maxX=Math.max(...xs)+220,maxY=Math.max(...ys)+110;const w=$('canvas').clientWidth,h=$('canvas').clientHeight;view.scale=Math.max(.35,Math.min(1.2,Math.min((w-100)/(maxX-minX),(h-100)/(maxY-minY))));view.x=(w-(maxX-minX)*view.scale)/2-minX*view.scale;view.y=(h-(maxY-minY)*view.scale)/2-minY*view.scale;renderCanvas();};
+function showDialog(title,body,target,delVisible=false){editTarget=target;$('dialogTitle').textContent=title;$('dialogBody').innerHTML=body;$('deleteBtn').style.visibility=delVisible?'visible':'hidden';$('overlay').classList.add('show');}
+function closeDialog(){$('overlay').classList.remove('show');editTarget=null;}
+$('closeDialog').onclick=$('cancelBtn').onclick=closeDialog;
+function openNode(id){const s=current(),n=s?.nodes.find(x=>x.id===id);if(!n)return;showDialog('编辑节点',`
+<div class="field"><label>节点名称</label><input id="fTitle" value="${esc(n.title)}"></div>
+<div class="field"><label>节点类型</label><select id="fType"><option value="step" ${n.type==='step'?'selected':''}>操作步骤</option><option value="decision" ${n.type==='decision'?'selected':''}>判断节点</option></select></div>
+<div class="field"><label>操作说明</label><textarea id="fDetail">${esc(n.detail)}</textarea></div>
+<div class="field"><label>所需材料</label><textarea id="fMaterials">${esc(n.materials)}</textarea></div>
+<div class="field"><label>办理网址</label><input id="fUrl" value="${esc(n.url)}" placeholder="https://..."></div>
+<div class="field"><label>注意事项 / 经验</label><textarea id="fNotes">${esc(n.notes)}</textarea></div>
+${n.type==='step'?`<label class="check"><input type="checkbox" id="fDone" ${n.done?'checked':''}> 此步骤已完成</label>`:''}
+<div class="notice">提示：从节点右侧的小圆点拖出连线，或点击「连线模式」后依次选择起点和终点。</div>`,{kind:'node',id},true);}
+function openSop(){const s=current();if(!s)return;showDialog('业务设置',`
+<div class="field"><label>业务名称</label><input id="sTitle" value="${esc(s.title)}"></div>
+<div class="field"><label>业务分类</label><select id="sCategory">${CATEGORIES.filter(x=>x!=='全部业务').map(x=>`<option ${s.category===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+<div class="field"><label>业务说明</label><textarea id="sDesc">${esc(s.description||'')}</textarea></div>
+<div class="field"><label>经验备忘</label><textarea id="sExp" placeholder="记录跨步骤的经验、政策口径、常见问题等">${esc(s.experiences||'')}</textarea></div>
+<div class="field"><label>历史办理记录</label><textarea id="sHistory" placeholder="例如：2026-03 办理1人，遇到的问题及处理结果">${esc((s.history||[]).join('\\n'))}</textarea></div>`,{kind:'sop'},true);}
+$('editSopBtn').onclick=openSop;
+$('saveBtn').onclick=()=>{if(!editTarget)return;const s=current();if(editTarget.kind==='node'){const n=s.nodes.find(x=>x.id===editTarget.id);n.title=$('fTitle').value.trim()||'未命名节点';n.type=$('fType').value;n.detail=$('fDetail').value;n.materials=$('fMaterials').value;n.url=$('fUrl').value;n.notes=$('fNotes').value;n.done=$('fDone')?.checked||false;selectedNode=n.id;}else if(editTarget.kind==='sop'){s.title=$('sTitle').value.trim()||'未命名业务';s.category=$('sCategory').value;s.description=$('sDesc').value;s.experiences=$('sExp').value;s.history=$('sHistory').value.split('\\n').map(x=>x.trim()).filter(Boolean);}else if(editTarget.kind==='new'){const ns={id:uid(),title:$('sTitle').value.trim()||'新建业务',category:$('sCategory').value,description:$('sDesc').value,nodes:[],edges:[],experiences:'',history:[]};data.sops.push(ns);activeId=ns.id;activeCategory='全部业务';}save();closeDialog();renderAll();};
+$('deleteBtn').onclick=()=>{if(!editTarget)return;if(editTarget.kind==='node'){const s=current();s.nodes=s.nodes.filter(n=>n.id!==editTarget.id);s.edges=s.edges.filter(e=>e.from!==editTarget.id&&e.to!==editTarget.id);selectedNode=null;}else if(editTarget.kind==='sop'){if(!confirm('确定删除这项业务及其流程内容吗？'))return;data.sops=data.sops.filter(s=>s.id!==activeId);activeId=null;}save();closeDialog();renderAll();};
+$('addSopBtn').onclick=()=>showDialog('新建业务',`<div class="field"><label>业务名称</label><input id="sTitle" placeholder="例如：工伤认定申请"></div><div class="field"><label>业务分类</label><select id="sCategory">${CATEGORIES.filter(x=>x!=='全部业务').map(x=>`<option>${esc(x)}</option>`).join('')}</select></div><div class="field"><label>业务说明</label><textarea id="sDesc" placeholder="简单描述这项业务的适用范围"></textarea></div>`,{kind:'new'});
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='HR_Personal_SOP_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed.sops))throw Error('格式不正确');if(!confirm('导入会替换本设备当前数据。建议先导出当前备份，确定继续吗？'))return;data=parsed;data.sops.forEach(s=>{s.nodes=s.nodes||[];s.edges=s.edges||[];});activeId=null;save();renderAll();alert('导入成功');}catch(e){alert('导入失败：'+e.message)}ev.target.value='';};
+function setMenu(open){$('sidebar').classList.toggle('open',open);$('scrim').classList.toggle('show',open);$('menuBtn').setAttribute('aria-expanded',String(open));$('menuBtn').setAttribute('aria-label',open?'关闭菜单':'打开菜单');}
+$('menuBtn').onclick=()=>setMenu(!$('sidebar').classList.contains('open'));$('scrim').onclick=()=>setMenu(false);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('sidebar').classList.contains('open'))setMenu(false);});
+document.querySelectorAll('[data-proxy]').forEach(b=>b.onclick=()=>{setMenu(false);$(b.dataset.proxy).click();});
+matchMedia('(min-width:761px)').addEventListener?.('change',e=>{if(e.matches)setMenu(false);});
+$('canvas').addEventListener('dblclick',ev=>{if(ev.target.closest('.node'))return;if(mode==='connect')return;const s=current();if(!s)return;const p=screenToWorld(point(ev)),id=uid();s.nodes.push({id,type:'step',title:'新的操作步骤',detail:'',materials:'',url:'',notes:'',x:p.x,y:p.y,done:false});selectedNode=id;save();renderCanvas();openNode(id);});
+load();activeId=data.sops[0]?.id||null;renderAll();
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
